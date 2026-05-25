@@ -71,6 +71,14 @@ export default defineConfig((/* ctx */) => {
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#devserver
     devServer: {
       // https: true,
+          proxy: {
+        // Bất kỳ request nào bắt đầu bằng /api sẽ được chuyển tiếp sang máy chủ backend
+        '/api': {
+          target: 'http://192.168.78.116:8000',
+          changeOrigin: true,
+          secure: false
+        }
+      },
       open: true, // opens browser window automatically
     },
 
